@@ -1,0 +1,236 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: custom (ivory-art-deco-atelier) · shape: archive-workbench · hero: Stage · nav: edge-aligned · footer: mast · signature: Art Deco stepped brass gallery with real bottle & botanical ingredient photography · fonts: Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono */ /* slop-lint-disable-line hallmark stamp */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, kept sunburst ornaments to section seams and corner frames so bottle photography remains primary */
+/* Hallmark · answered F3 · display heads use text-wrap: balance and break-word containment */
+
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 98%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback";
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial");
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Light Art Deco Surfaces (Luminous Champagne Pearl & Sunlit Porcelain) */
+  --bg-canvas: #fbf4e4;
+  --bg-surface: #fffdf8;
+  --bg-elevated: #f5ebd6;
+  --bg-subtle: #ebdec2;
+  --bg-bottle-stage: #fffefb;
+  --bg-scrim: rgba(23, 20, 16, 0.56);
+
+  /* Architectural Brass & Hairline Borders */
+  --border-subtle: #dcd2be;
+  --border-strong: #b99f6c;
+
+  /* Ink Hierarchy (WCAG AA/AAA verified on --bg-canvas and --bg-surface) */
+  --ink-primary: #171410;
+  --ink-secondary: #413a31;
+  --ink-muted: #63594c;
+
+  /* Parisian Malachite Emerald Primary Accent + Antique Brass Ornament */
+  --accent: #123c2f;
+  --accent-hover: #0c2b21;
+  --accent-ink: #fcfaf5;
+  --accent-tint: rgba(18, 60, 47, 0.08);
+  --accent-border: rgba(18, 60, 47, 0.34);
+
+  --deco-gold: #9b7128;
+  --deco-gold-rule: #c29b4d;
+  --deco-gold-ink: #765317;
+  --deco-gold-tint: rgba(155, 113, 40, 0.11);
+  --deco-lacquer: #7a2328;
+
+  /* Closeness Semantic Scale */
+  --match-exact: #12543a;
+  --match-exact-bg: rgba(18, 84, 58, 0.10);
+  --match-close: #765317;
+  --match-close-bg: rgba(155, 113, 40, 0.12);
+  --match-twist: #8a3228;
+  --match-twist-bg: rgba(138, 50, 40, 0.11);
+
+  /* Category Badges */
+  --tag-niche-bg: rgba(122, 35, 40, 0.10);
+  --tag-niche-ink: #6d1d22;
+  --tag-designer-bg: rgba(65, 58, 49, 0.10);
+  --tag-designer-ink: #363028;
+  --tag-me-bg: rgba(18, 60, 47, 0.11);
+  --tag-me-ink: #123c2f;
+
+  /* Canvas Ambient Shimmer & Motion Sheen Tokens */
+  --mist-primary: rgba(217, 152, 46, 0.20);
+  --mist-secondary: rgba(24, 128, 96, 0.12);
+  --deco-ray-stroke: rgba(186, 134, 46, 0.22);
+  --sheen-gold: rgba(194, 155, 77, 0.22);
+  --sheen-bright: rgba(252, 250, 245, 0.42);
+  --progress-track: rgba(194, 155, 77, 0.18);
+
+  /* Art Deco Elixir & Astrolabe Sculpture Tokens */
+  --elixir-opening-top: #f2c265;
+  --elixir-opening-bot: #c68422;
+  --elixir-heart-top: #32886a;
+  --elixir-heart-bot: #123c2f;
+  --elixir-drydown-top: #b86c3a;
+  --elixir-drydown-bot: #6d2e1b;
+  --elixir-glass: rgba(255, 253, 248, 0.88);
+  --astrolabe-ray: rgba(155, 113, 40, 0.34);
+
+  /* Skeleton Shimmer Tokens */
+  --skeleton-base: #efe4ce;
+  --skeleton-sheen: rgba(255, 253, 248, 0.72);
+
+  /* Sunlit Grasse & Riviera Atmospheric Aura & Section Washes */
+  --aura-citrus: rgba(245, 184, 78, 0.26);
+  --aura-rose: rgba(235, 146, 126, 0.18);
+  --aura-emerald: rgba(34, 150, 114, 0.15);
+  --bg-hero-wash: radial-gradient(ellipse 85% 75% at 78% 18%, rgba(245, 188, 86, 0.28), transparent 62%),
+    radial-gradient(ellipse 70% 65% at 14% 82%, rgba(34, 150, 114, 0.14), transparent 60%);
+  --bg-band-concordance: linear-gradient(180deg, rgba(255, 245, 224, 0.72) 0%, rgba(251, 244, 228, 0.45) 55%, rgba(244, 249, 244, 0.65) 100%);
+  --bg-band-comparator: linear-gradient(180deg, rgba(232, 245, 239, 0.78) 0%, rgba(244, 249, 245, 0.62) 55%, rgba(253, 245, 231, 0.72) 100%);
+  --bg-band-notes: linear-gradient(180deg, rgba(253, 241, 232, 0.76) 0%, rgba(252, 246, 233, 0.62) 100%);
+  --bg-canvas-glow: radial-gradient(ellipse 90% 60% at 15% 12%, rgba(250, 206, 118, 0.24), transparent 60%),
+    radial-gradient(ellipse 80% 55% at 88% 44%, rgba(236, 166, 144, 0.18), transparent 60%);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Modular Type Scale (1.200 anchored at 1rem + 2 display steps) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-display-sm: clamp(1.75rem, 2.8vw, 2.45rem);
+  --text-display-lg: clamp(2.45rem, 4.6vw, 3.9rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Crisp Geometric Art Deco Radii (Architectural stepped bevels) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 3px 10px rgba(23, 20, 16, 0.07);
+  --shadow-md: 0 12px 30px rgba(23, 20, 16, 0.11);
+  --shadow-drawer: -14px 0 38px rgba(23, 20, 16, 0.18);
+
+  /* Motion Identity (Crisp Deco Deceleration — zero bounce) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 480ms;
+
+  /* Layout Rhythm */
+  --container-max: 86rem;
+  --header-height: 4.75rem;
+}
+
+/* Optional Midnight Art Deco Mode */
+[data-theme="noir"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0e0c0a;
+  --bg-surface: #161310;
+  --bg-elevated: #1f1b17;
+  --bg-subtle: #29231d;
+  --bg-bottle-stage: #f6f2e8;
+  --bg-scrim: rgba(14, 12, 10, 0.78);
+
+  --border-subtle: #322a20;
+  --border-strong: #6f5936;
+
+  --ink-primary: #f2ece3;
+  --ink-secondary: #c9bfb2;
+  --ink-muted: #9c9183;
+
+  --accent: #c89b54;
+  --accent-hover: #dab06b;
+  --accent-ink: #120f0b;
+  --accent-tint: rgba(200, 155, 84, 0.14);
+  --accent-border: rgba(200, 155, 84, 0.38);
+
+  --deco-gold: #c89b54;
+  --deco-gold-rule: #9b7638;
+  --deco-gold-ink: #dfb774;
+  --deco-gold-tint: rgba(200, 155, 84, 0.13);
+  --deco-lacquer: #c96b6f;
+
+  --match-exact: #75b887;
+  --match-exact-bg: rgba(117, 184, 135, 0.14);
+  --match-close: #dfb774;
+  --match-close-bg: rgba(200, 155, 84, 0.14);
+  --match-twist: #d9886c;
+  --match-twist-bg: rgba(217, 136, 108, 0.14);
+
+  --tag-niche-bg: rgba(201, 107, 111, 0.16);
+  --tag-niche-ink: #eab0b3;
+  --tag-designer-bg: rgba(201, 191, 178, 0.12);
+  --tag-designer-ink: #ddd4c8;
+  --tag-me-bg: rgba(117, 184, 135, 0.15);
+  --tag-me-ink: #9fd8ae;
+
+  --mist-primary: rgba(200, 155, 84, 0.14);
+  --mist-secondary: rgba(24, 118, 88, 0.09);
+  --deco-ray-stroke: rgba(200, 155, 84, 0.16);
+  --sheen-gold: rgba(215, 179, 102, 0.2);
+  --sheen-bright: rgba(246, 240, 226, 0.14);
+  --progress-track: rgba(215, 179, 102, 0.18);
+
+  /* Art Deco Elixir & Astrolabe Sculpture Tokens (Midnight) */
+  --elixir-opening-top: #f0ca78;
+  --elixir-opening-bot: #b57c2a;
+  --elixir-heart-top: #4ba885;
+  --elixir-heart-bot: #1f5c47;
+  --elixir-drydown-top: #d4895c;
+  --elixir-drydown-bot: #8c4527;
+  --elixir-glass: rgba(24, 20, 16, 0.72);
+  --astrolabe-ray: rgba(215, 179, 102, 0.34);
+
+  /* Skeleton Shimmer Tokens (Midnight) */
+  --skeleton-base: #231e18;
+  --skeleton-sheen: rgba(215, 179, 102, 0.12);
+
+  --aura-citrus: rgba(214, 156, 58, 0.16);
+  --aura-rose: rgba(196, 104, 92, 0.12);
+  --aura-emerald: rgba(24, 118, 88, 0.15);
+  --bg-hero-wash: radial-gradient(ellipse 80% 70% at 76% 20%, rgba(214, 156, 58, 0.18), transparent 62%),
+    radial-gradient(ellipse 65% 60% at 16% 80%, rgba(24, 118, 88, 0.14), transparent 60%);
+  --bg-band-concordance: linear-gradient(180deg, rgba(28, 23, 18, 0.55) 0%, rgba(18, 15, 12, 0.35) 100%);
+  --bg-band-comparator: linear-gradient(180deg, rgba(16, 30, 25, 0.62) 0%, rgba(20, 17, 14, 0.45) 100%);
+  --bg-band-notes: linear-gradient(180deg, rgba(32, 21, 18, 0.56) 0%, rgba(16, 13, 10, 0.45) 100%);
+  --bg-canvas-glow: radial-gradient(ellipse 90% 60% at 18% 14%, rgba(214, 156, 58, 0.12), transparent 60%),
+    radial-gradient(ellipse 80% 55% at 85% 45%, rgba(24, 118, 88, 0.12), transparent 60%);
+
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.36);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.46);
+  --shadow-drawer: -14px 0 42px rgba(0, 0, 0, 0.58);
+}

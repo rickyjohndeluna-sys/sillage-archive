@@ -1,0 +1,813 @@
+/* ==========================================================================
+   Motion Primitives & Full-Site Art Deco Choreography
+   Compositor-only transforms/opacity with exponential deceleration
+   ========================================================================== */
+
+@keyframes maskedRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bottleSwapFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lineMaskUnveil {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes flapFlipIn {
+  from {
+    opacity: 0.35;
+    transform: perspective(420px) rotateX(-24deg) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(420px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes skeletonSweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes heroCycleSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroFlaconDrift {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sunlitAuraDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.06);
+  }
+}
+
+@keyframes sunlitAuraDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes sunlitAuraDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3vw, -4vh, 0) scale(1.05);
+  }
+}
+
+/* ==========================================================================
+   Ambient Sunlit Aura Orbs (Lively Fixed Compositor Layer Behind Content)
+   ========================================================================== */
+
+.ambient-aura-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aura-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aura-orb--citrus {
+  top: -12rem;
+  left: -8rem;
+  width: 48rem;
+  height: 48rem;
+  background: radial-gradient(circle, var(--aura-citrus) 0%, transparent 68%);
+  animation: sunlitAuraDriftA 24s ease-in-out infinite;
+}
+
+.aura-orb--rose {
+  top: 26vh;
+  right: -10rem;
+  width: 42rem;
+  height: 42rem;
+  background: radial-gradient(circle, var(--aura-rose) 0%, transparent 68%);
+  animation: sunlitAuraDriftB 28s ease-in-out infinite;
+}
+
+.aura-orb--emerald {
+  bottom: -14rem;
+  left: 22vw;
+  width: 46rem;
+  height: 46rem;
+  background: radial-gradient(circle, var(--aura-emerald) 0%, transparent 68%);
+  animation: sunlitAuraDriftC 30s ease-in-out infinite;
+}
+
+@keyframes orbitalRingTurn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitalRingTurnReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes flaconShowcaseFloat {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.025);
+  }
+}
+
+/* ==========================================================================
+   Sticky Header Progress Hairline, Brand Crest & Active Nav Underline
+   ========================================================================== */
+
+.scroll-progress-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: var(--progress-track);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--deco-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.deco-crest-svg {
+  transition: transform 360ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-mark:hover .deco-crest-svg {
+    transform: rotate(45deg);
+  }
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-1);
+  height: 2px;
+  background-color: var(--deco-gold);
+  transform-origin: center center;
+  transform: scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.nav-link.is-active {
+  color: var(--ink-primary);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Art Deco Section Sunburst Divider Line-Draw
+   ========================================================================== */
+
+.deco-divider-wrap .deco-wing-left {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: transform 640ms var(--ease-luxury) 80ms;
+}
+
+.deco-divider-wrap .deco-wing-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 640ms var(--ease-luxury) 80ms;
+}
+
+.deco-divider-wrap .deco-fan-line {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: opacity 520ms var(--ease-out-expo) 180ms,
+    transform 520ms var(--ease-out-expo) 180ms;
+}
+
+.deco-divider-wrap .deco-diamond {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: opacity 460ms var(--ease-out-expo) 260ms,
+    transform 520ms var(--ease-out-expo) 260ms;
+}
+
+.js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-wing-left,
+.js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-wing-right {
+  transform: scaleX(0);
+}
+
+.js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-fan-line {
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+}
+
+.js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-diamond {
+  opacity: 0;
+  transform: scale(0.35) rotate(-45deg);
+}
+
+.deco-divider-wrap.is-drawn .deco-wing-left,
+.deco-divider-wrap.is-drawn .deco-wing-right {
+  transform: scaleX(1);
+}
+
+.deco-divider-wrap.is-drawn .deco-fan-line,
+.deco-divider-wrap.is-drawn .deco-diamond {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+}
+
+/* ==========================================================================
+   Hero Staggered Reveal, Dual Flacon Levitation & Fine-Pointer Tilt/Sheen
+   ========================================================================== */
+
+.hero-stagger-1 {
+  animation: maskedRise 520ms var(--ease-out-expo) both;
+}
+
+.hero-stagger-2 {
+  animation: lineMaskUnveil 620ms var(--ease-out-expo) 80ms both;
+}
+
+.hero-stagger-3 {
+  animation: maskedRise 600ms var(--ease-out-expo) 150ms both;
+}
+
+.hero-stagger-4 {
+  animation: maskedRise 640ms var(--ease-luxury) 200ms both;
+}
+
+.bottle-swap-anim {
+  animation: bottleSwapFade 420ms var(--ease-out-expo) both;
+}
+
+/* Text Roll on Hover & Magnetic Buttons */
+.roll-text {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.roll-text-primary,
+.roll-text-clone {
+  grid-area: 1 / 1;
+  transition: transform 280ms var(--ease-out-expo);
+}
+
+.roll-text-clone {
+  transform: translateY(120%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .roll-text-primary {
+    transform: translateY(-120%);
+  }
+
+  .btn:hover .roll-text-clone {
+    transform: translateY(0);
+  }
+}
+
+.btn-magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+}
+
+.btn-magnetic:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.hero-visual-stage {
+  position: relative;
+  transform: perspective(1100px)
+    translate3d(0, var(--hero-parallax, 0px), 0)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 280ms var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo);
+}
+
+/* Split-Flap & Skeleton Sheen */
+.flap-update {
+  display: inline-block;
+  animation: flapFlipIn 280ms var(--ease-out-expo) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(100deg, var(--skeleton-base) 25%, var(--skeleton-sheen) 50%, var(--skeleton-base) 75%);
+  background-size: 200% 100%;
+  animation: skeletonSweep 1.6s ease-in-out infinite;
+}
+
+/* Footer Curtain Unveil */
+.js-motion-ready .footer-unveil:not(.is-visible) {
+  clip-path: inset(12% 0 0 0);
+  transition: clip-path 560ms var(--ease-luxury),
+    opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.js-motion-ready .footer-unveil.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+.hero-visual-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), var(--sheen-gold), transparent 65%);
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+}
+
+.hero-visual-stage.is-tilting::after {
+  opacity: 1;
+}
+
+.hero-bottle-plinth:first-child .hero-bottle-img {
+  animation: heroFlaconDrift 5.2s ease-in-out infinite;
+}
+
+.hero-bottle-plinth:last-child .hero-bottle-img {
+  animation: heroFlaconDrift 5.2s ease-in-out -2.6s infinite;
+}
+
+.hero-visual-stage:hover .hero-bottle-img {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Tactile Controls & Primary Button Satin Sweep
+   ========================================================================== */
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, var(--sheen-bright) 50%, transparent 75%);
+  transform: translateX(-125%);
+  pointer-events: none;
+  transition: transform 540ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after {
+    transform: translateX(125%);
+  }
+}
+
+.view-toggle-btn,
+.orbital-nav-btn,
+.orbital-orbit-toggle,
+.visual-picker-trigger {
+  transition: transform var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-out-expo);
+}
+
+.view-toggle-btn:active,
+.orbital-nav-btn:active,
+.orbital-orbit-toggle:active,
+.visual-picker-trigger:active {
+  transform: scale(0.975);
+}
+
+.hero-cycle-fill.is-running {
+  animation: heroCycleSweep 4500ms linear forwards;
+}
+
+.hero-visual-stage[data-paused="true"] .hero-cycle-fill {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   Progressive Scroll Reveal & Gliding Segmented Pill
+   ========================================================================== */
+
+.reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-slow) var(--ease-out-expo),
+    transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.js-motion-ready .reveal-item:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.js-motion-ready .reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.segmented-bar {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: var(--space-1);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.segmented-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2.5rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--accent);
+  pointer-events: none;
+  transition: transform var(--dur-base) var(--ease-out-expo),
+    opacity var(--dur-fast) var(--ease-out-expo);
+}
+
+.segmented-btn {
+  position: relative;
+  z-index: 1;
+  min-height: 2.5rem;
+  padding-inline: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+
+.segmented-btn[aria-pressed="true"],
+.segmented-btn.is-active {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Staggered Cards, 3D Micro-Tilt, Brass Rule Sweep & Satin Sheen
+   ========================================================================== */
+
+.stagger-enter {
+  animation: cardEntrance 380ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--stagger, 0) * 32ms);
+}
+
+.maison-card,
+.concordance-card {
+  position: relative;
+  transition: border-color var(--dur-base) var(--ease-out-expo),
+    background-color var(--dur-fast) var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+}
+
+.maison-card.is-tilting,
+.concordance-card.is-tilting {
+  transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+}
+
+.maison-card::before,
+.concordance-card::before {
+  transform-origin: center center;
+  transform: scaleX(0.45);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.maison-card[aria-pressed="true"]::before,
+.concordance-card::after {
+  pointer-events: none;
+}
+
+.concordance-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--sheen-gold), transparent 65%);
+  transition: opacity var(--dur-fast) var(--ease-out-expo);
+}
+
+.concordance-card.is-tilting::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .maison-card:hover::before,
+  .maison-card[aria-pressed="true"]::before,
+  .concordance-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .maison-card:hover .maison-card-img {
+    transform: translateY(-4px) scale(1.03);
+  }
+
+  .concordance-card:hover .bottle-photo {
+    transform: translateY(-6px) scale(1.03);
+  }
+
+  .note-photo-card:hover .note-photo-img {
+    transform: scale(1.03);
+  }
+}
+
+.bottle-photo {
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.note-photo-img {
+  transition: transform 520ms var(--ease-luxury);
+}
+
+.active-maison-banner,
+.visual-picker[data-open="true"] .visual-picker-panel,
+.header-search-popover[data-open="true"] {
+  animation: panelReveal 240ms var(--ease-out-expo) both;
+}
+
+/* Closeness Meter Sweep & SVG Gauge */
+.meter-fill {
+  transform-origin: left center;
+  transition: transform 640ms var(--ease-out-expo);
+}
+
+.gauge-ring-progress {
+  transition: stroke-dashoffset 680ms var(--ease-luxury);
+}
+
+/* ==========================================================================
+   3D Orbital Clone Carousel & Twin Turntable Rings
+   ========================================================================== */
+
+.orbital-ring-outer {
+  transform-origin: center center;
+  animation: orbitalRingTurn 28s linear infinite;
+}
+
+.orbital-ring-inner {
+  transform-origin: center center;
+  animation: orbitalRingTurnReverse 18s linear infinite;
+}
+
+.orbital-card.is-center .orbital-bottle-img {
+  animation: flaconShowcaseFloat 4.2s ease-in-out infinite;
+}
+
+.orbital-stage:hover .orbital-ring-outer,
+.orbital-stage:hover .orbital-ring-inner,
+.orbital-stage:hover .orbital-card.is-center .orbital-bottle-img,
+.orbital-stage:focus-within .orbital-ring-outer,
+.orbital-stage:focus-within .orbital-ring-inner,
+.orbital-stage:focus-within .orbital-card.is-center .orbital-bottle-img,
+.orbital-stage[data-paused="true"] .orbital-ring-outer,
+.orbital-stage[data-paused="true"] .orbital-ring-inner,
+.orbital-stage[data-paused="true"] .orbital-card.is-center .orbital-bottle-img {
+  animation-play-state: paused;
+}
+
+.turntable-ring-svg {
+  animation: orbitalRingTurn 32s linear infinite;
+}
+
+.astrolabe-sunburst {
+  transform-origin: 110px 110px;
+  animation: orbitalRingTurn 42s linear infinite;
+}
+
+.comp-center-panel:hover .astrolabe-sunburst {
+  animation-play-state: paused;
+}
+
+.elixir-liquid {
+  transform-origin: 56px 138px;
+  transition: transform 740ms var(--ease-luxury);
+}
+
+/* ==========================================================================
+   Dossier Drawer Choreography
+   ========================================================================== */
+
+.dossier-drawer[data-open="true"] .dossier-backdrop {
+  animation: drawerBackdropIn var(--dur-base) var(--ease-out-expo) both;
+}
+
+.dossier-drawer[data-open="true"] .dossier-panel {
+  animation: drawerSlideIn var(--dur-base) var(--ease-out-expo) both;
+}
+
+.dossier-drawer[data-open="true"] .drawer-section {
+  animation: maskedRise 380ms var(--ease-out-expo) both;
+}
+
+/* ==========================================================================
+   Reduced Motion Safeguards
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .bottle-swap-anim,
+  .stagger-enter,
+  .hero-bottle-plinth:first-child .hero-bottle-img,
+  .hero-bottle-plinth:last-child .hero-bottle-img,
+  .orbital-ring-outer,
+  .orbital-ring-inner,
+  .orbital-card.is-center .orbital-bottle-img,
+  .turntable-ring-svg,
+  .astrolabe-sunburst,
+  .aura-orb,
+  .flap-update,
+  .skeleton-shimmer,
+  .active-maison-banner,
+  .visual-picker[data-open="true"] .visual-picker-panel,
+  .header-search-popover[data-open="true"],
+  .dossier-drawer[data-open="true"] .drawer-section {
+    animation: none;
+  }
+
+  .js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-wing-left,
+  .js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-wing-right,
+  .js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-fan-line,
+  .js-motion-ready .deco-divider-wrap:not(.is-drawn) .deco-diamond {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-visual-stage,
+  .hero-visual-stage.is-tilting,
+  .maison-card.is-tilting,
+  .concordance-card.is-tilting,
+  .btn-magnetic {
+    transform: none;
+  }
+
+  .hero-visual-stage::after,
+  .concordance-card::after,
+  .btn-primary::after,
+  .roll-text-clone {
+    display: none;
+  }
+
+  .btn:hover .roll-text-primary {
+    transform: none;
+  }
+
+  .orbital-card,
+  .meter-fill,
+  .elixir-liquid,
+  .gauge-ring-progress,
+  .note-photo-img,
+  .bottle-photo,
+  .back-to-top-btn,
+  .sillage-toast {
+    transition-duration: 1ms;
+  }
+
+  .js-motion-ready .reveal-item:not(.is-visible),
+  .js-motion-ready .footer-unveil:not(.is-visible) {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-cycle-fill,
+  .hero-cycle-fill.is-running {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
